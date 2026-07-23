@@ -6,8 +6,9 @@ services:
     dockerfilePath: ./Dockerfile
     plan: free # Optional: specify 'free' for free tier, or remove if you want a paid tier
 
-  - type: static
+  - type: web
     name: crime-detect-frontend
+    env: static
     rootDir: crime_detection/crime-detection-frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
