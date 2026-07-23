@@ -6,7 +6,8 @@ import os
 from pathlib import Path
 from backend.config import DATA_DIR
 
-load_dotenv()
+if not os.getenv("VERCEL"):
+    load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'crime_detection.db').as_posix()}"
 

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: crime-detect-api
+    env: docker
+    rootDir: crime_detection
+    dockerfilePath: ./Dockerfile
+    plan: free # Optional: specify 'free' for free tier, or remove if you want a paid tier

@@ -3,7 +3,10 @@ import os
 import tempfile
 from dotenv import load_dotenv
 
-load_dotenv()
+# Vercel provides production values as process environment variables. Do not
+# load a local .env there: it may contain workstation-only database paths.
+if not os.getenv("VERCEL"):
+    load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
