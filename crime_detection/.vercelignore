@@ -1,0 +1,10 @@
+# This entry point is used only by Hugging Face Spaces. Vercel deploys server.py.
+app.py
+
+# Inference artefacts belong on a persistent worker, not in a serverless bundle.
+models/
+venv/
+data/
+snapshots/
+criminal_photos/
+*.db
