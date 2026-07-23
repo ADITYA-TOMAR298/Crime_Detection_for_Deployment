@@ -5,6 +5,9 @@ services:
     rootDir: crime_detection
     dockerfilePath: ./Dockerfile
     plan: free # Optional: specify 'free' for free tier, or remove if you want a paid tier
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://crime-detect-frontend.onrender.com
 
   - type: web
     name: crime-detect-frontend
