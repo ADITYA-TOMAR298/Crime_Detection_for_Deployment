@@ -9,3 +9,5 @@ data/
 crime_detection.db
 snapshots/
 criminal_photos/
+
+.vercel
