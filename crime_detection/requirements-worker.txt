@@ -1,0 +1,4 @@
+# Dependencies for a long-running inference worker (not Vercel serverless).
+-r requirements.txt
+torch>=2.2.0
+torchvision>=0.17.0

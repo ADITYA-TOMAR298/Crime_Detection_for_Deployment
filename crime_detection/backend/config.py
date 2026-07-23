@@ -1,6 +1,9 @@
 from pathlib import Path
 import os
-import torch
+import tempfile
+from dotenv import load_dotenv
+
+load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
@@ -10,9 +13,9 @@ TRANSFORMER_MODEL = MODEL_DIR / "crime_transformer_v1.pth"
 
 I3D_MODEL = MODEL_DIR / "rgb_imagenet.pt"
 
-DEVICE = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
-)
+# Keep the serverless API lightweight. The worker imports PyTorch only when
+# inference is explicitly enabled.
+DEVICE = os.getenv("DEVICE", "cpu")
 
 FRAME_SIZE = 224
 
@@ -34,7 +37,7 @@ CLASS_NAMES = [
 
 def _camera_source():
     """Return an RTSP URL or device number; unset means no camera is attached."""
-    value = os.getenv("CAMERA_SOURCE", "0").strip()
+    value = os.getenv("CAMERA_SOURCE", "disabled" if os.getenv("VERCEL") else "0").strip()
     if not value or value.lower() in {"none", "disabled"}:
         return None
     return int(value) if value.isdigit() else value
@@ -45,7 +48,11 @@ PIPELINE_ENABLED = os.getenv(
     "PIPELINE_ENABLED",
     "true" if CAMERA_SOURCE is not None else "false",
 ).lower() == "true"
-DATA_DIR = Path(os.getenv("DATA_DIR", ROOT_DIR / "data"))
+# Vercel functions have a read-only deployment directory.  Use /tmp there so
+# the API can still start; production records and uploads should use the
+# managed DATABASE_URL and an object-storage service.
+_default_data_dir = Path(tempfile.gettempdir()) / "crime-detection-data" if os.getenv("VERCEL") else ROOT_DIR / "data"
+DATA_DIR = Path(os.getenv("DATA_DIR", _default_data_dir))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
 PHOTO_DIR = DATA_DIR / "criminal_photos"
