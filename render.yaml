@@ -10,7 +10,7 @@ services:
     name: crime-detect-frontend
     rootDir: crime_detection/crime-detection-frontend
     buildCommand: npm install && npm run build
-    publishPath: dist
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         value: https://crime-detect-api.onrender.com
@@ -30,5 +30,5 @@ services:
         value: G-0SJ72GSE5R
     routes:
       - type: rewrite
-        source: /*
-        destination: /index.html
+        source: "/*"
+        destination: "/index.html"
