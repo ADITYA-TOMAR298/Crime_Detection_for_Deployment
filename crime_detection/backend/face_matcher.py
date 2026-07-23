@@ -12,10 +12,15 @@ import numpy as np
 
 class FaceMatcher:
     def __init__(self):
-        cascade_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
-        self.detector = cv2.CascadeClassifier(str(cascade_path))
-        self.orb = cv2.ORB_create(nfeatures=600)
-        self.matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+        try:
+            cascade_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
+            self.detector = cv2.CascadeClassifier(str(cascade_path))
+            self.orb = cv2.ORB_create(nfeatures=600)
+            self.matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+            self.enabled = True
+        except (AttributeError, Exception) as e:
+            print(f"Warning: Face matching disabled due to OpenCV issue: {e}")
+            self.enabled = False
 
     def _face(self, image):
         if image is None:
@@ -29,6 +34,9 @@ class FaceMatcher:
 
     def match(self, frame, photo_paths):
         """Return (score, path) for the best known face, or (0, None)."""
+        if not getattr(self, 'enabled', False):
+            return 0.0, None
+        
         probe = self._face(frame)
         if probe is None:
             return 0.0, None
