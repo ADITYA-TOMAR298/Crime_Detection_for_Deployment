@@ -28,3 +28,7 @@ services:
         value: 1:899858307503:web:60c67e727c2a5d609f375a
       - key: VITE_FIREBASE_MEASUREMENT_ID
         value: G-0SJ72GSE5R
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
