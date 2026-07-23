@@ -5,3 +5,26 @@ services:
     rootDir: crime_detection
     dockerfilePath: ./Dockerfile
     plan: free # Optional: specify 'free' for free tier, or remove if you want a paid tier
+
+  - type: static
+    name: crime-detect-frontend
+    rootDir: crime_detection/crime-detection-frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://crime-detect-api.onrender.com
+      - key: VITE_FIREBASE_API_KEY
+        value: AIzaSyDGA-G9gn1KFSs17y8AMwYfHfxgIcxVyDA
+      - key: VITE_FIREBASE_AUTH_DOMAIN
+        value: crime-detection-ai.firebaseapp.com
+      - key: VITE_FIREBASE_PROJECT_ID
+        value: crime-detection-ai
+      - key: VITE_FIREBASE_STORAGE_BUCKET
+        value: crime-detection-ai.firebasestorage.app
+      - key: VITE_FIREBASE_MESSAGING_SENDER_ID
+        value: 899858307503
+      - key: VITE_FIREBASE_APP_ID
+        value: 1:899858307503:web:60c67e727c2a5d609f375a
+      - key: VITE_FIREBASE_MEASUREMENT_ID
+        value: G-0SJ72GSE5R
