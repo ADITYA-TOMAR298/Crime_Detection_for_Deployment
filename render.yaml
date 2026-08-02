@@ -8,6 +8,8 @@ services:
     envVars:
       - key: CORS_ORIGINS
         value: https://crime-detect-frontend.onrender.com
+      - key: CAMERA_SOURCE
+        value: browser
 
   - type: web
     name: crime-detect-frontend
