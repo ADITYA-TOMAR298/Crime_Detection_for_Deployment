@@ -63,7 +63,7 @@ export default function CameraFeed() {
         stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
         videoRef.current.srcObject = stream;
         connect();
-        captureTimer = setInterval(sendFrame, 500);
+        captureTimer = setInterval(sendFrame, 200);
       } catch {
         setError(true);
         setWebcamStatus("Camera permission was denied or no webcam is available.");

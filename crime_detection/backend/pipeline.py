@@ -102,6 +102,9 @@ class CrimeDetectionPipeline:
                 result = self.detector.predict(sequence)
 
                 processing = time.perf_counter() - start
+                
+                fps = 1.0 / processing if processing > 0 else 0.0
+                shared.update_fps(round(fps, 1))
 
                 shared.update_prediction(
                     prediction=result["prediction"],
