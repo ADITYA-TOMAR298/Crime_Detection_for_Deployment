@@ -17,7 +17,10 @@ class CrimeDetectionPipeline:
     def __init__(self,
                  sample_rate=2,
                  clip_length=32,
-                 max_features=8):
+                 max_features=4):
+
+        import torch
+        torch.set_num_threads(1)
 
         self.camera = Camera()
 
