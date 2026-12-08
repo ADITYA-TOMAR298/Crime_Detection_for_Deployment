@@ -15,7 +15,7 @@ A real-time video surveillance and anomaly detection web app. It watches a live 
 
 - **AI / Vision:** PyTorch, Inception I3D, Custom Transformer (`CrimeTransformer`), OpenCV (Haar Cascades + ORB matching)
 - **Backend:** FastAPI, Uvicorn, WebSockets, SQLAlchemy
-- **Database:** SQLite (default for local dev) or PostgreSQL (via `DATABASE_URL`)
+- **Database:** PostgreSQL
 - **Frontend:** React, Vite, Tailwind CSS, React Router, Axios, Firebase Auth
 - **Alerts & Deployment:** Twilio (SMS), SMTP (Email), Docker, Railway (backend), Vercel (frontend)
 
